@@ -26,7 +26,10 @@ vim.api.nvim_create_autocmd("TextYankPost", {
 vim.api.nvim_create_autocmd({ "BufEnter" }, {
 	pattern = "*",
 	callback = function()
-		vim.cmd("UfoEnableFold")
+		-- Check if the command exists (returns 2 for user-defined commands)
+		if vim.fn.exists(":UfoEnableFold") == 2 then
+			vim.cmd("UfoEnableFold")
+		end
 	end,
 })
 vim.api.nvim_create_autocmd({ "QuitPre" }, {
